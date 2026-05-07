@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@import "highlight.js/styles/github-dark.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 240 10% 3.9%;
+  --muted: 240 4.8% 95.9%;
+  --muted-foreground: 240 3.8% 46.1%;
+  --border: 240 5.9% 90%;
+  --ring: 240 5% 64.9%;
+  --primary: 240 5.9% 10%;
+  --primary-foreground: 0 0% 98%;
+  --accent: 240 4.8% 95.9%;
+  --accent-foreground: 240 5.9% 10%;
+  --bubble-user: 217 91% 60%;
+  --bubble-user-foreground: 0 0% 100%;
+  --bubble-assistant: 240 4.8% 95.9%;
+  --bubble-assistant-foreground: 240 10% 3.9%;
+}
+
+.dark {
+  --background: 240 10% 4.5%;
+  --foreground: 0 0% 98%;
+  --muted: 240 4% 12%;
+  --muted-foreground: 240 5% 64.9%;
+  --border: 240 4% 14%;
+  --ring: 240 5% 24%;
+  --primary: 0 0% 98%;
+  --primary-foreground: 240 5.9% 10%;
+  --accent: 240 4% 12%;
+  --accent-foreground: 0 0% 98%;
+  --bubble-user: 217 91% 60%;
+  --bubble-user-foreground: 0 0% 100%;
+  --bubble-assistant: 240 4% 10%;
+  --bubble-assistant-foreground: 0 0% 98%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-ring: hsl(var(--ring));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-bubble-user: hsl(var(--bubble-user));
+  --color-bubble-user-foreground: hsl(var(--bubble-user-foreground));
+  --color-bubble-assistant: hsl(var(--bubble-assistant));
+  --color-bubble-assistant-foreground: hsl(var(--bubble-assistant-foreground));
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Markdown */
+.prose-aether {
+  line-height: 1.65;
+}
+.prose-aether h1,
+.prose-aether h2,
+.prose-aether h3,
+.prose-aether h4 {
+  font-weight: 600;
+  margin-top: 1.2em;
+  margin-bottom: 0.5em;
+  line-height: 1.25;
+}
+.prose-aether h1 {
+  font-size: 1.5rem;
+}
+.prose-aether h2 {
+  font-size: 1.25rem;
+}
+.prose-aether h3 {
+  font-size: 1.1rem;
+}
+.prose-aether p {
+  margin: 0.6em 0;
+}
+.prose-aether ul,
+.prose-aether ol {
+  padding-left: 1.4em;
+  margin: 0.5em 0;
+}
+.prose-aether ul {
+  list-style: disc;
+}
+.prose-aether ol {
+  list-style: decimal;
+}
+.prose-aether li {
+  margin: 0.2em 0;
+}
+.prose-aether a {
+  color: hsl(217 91% 60%);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-aether blockquote {
+  border-left: 3px solid hsl(var(--border));
+  padding-left: 0.9em;
+  color: hsl(var(--muted-foreground));
+  margin: 0.6em 0;
+}
+.prose-aether code:not(pre code) {
+  background: hsl(var(--muted));
+  padding: 0.12em 0.36em;
+  border-radius: 0.3em;
+  font-size: 0.9em;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+.prose-aether pre {
+  background: #0d1117;
+  color: #e6edf3;
+  border-radius: 0.6rem;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  margin: 0.7em 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  border: 1px solid hsl(var(--border));
+}
+.prose-aether pre code {
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+.prose-aether table {
+  border-collapse: collapse;
+  margin: 0.6em 0;
+  font-size: 0.9em;
+}
+.prose-aether th,
+.prose-aether td {
+  border: 1px solid hsl(var(--border));
+  padding: 0.4em 0.7em;
+}
+.prose-aether th {
+  background: hsl(var(--muted));
+  font-weight: 600;
+}
+.prose-aether hr {
+  border-color: hsl(var(--border));
+  margin: 1em 0;
+}
+
+/* Custom scrollbar */
+.aether-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.aether-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.aether-scroll::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 6px;
+  border: 2px solid hsl(var(--background));
+}
+.aether-scroll::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--ring));
+}
+
+/* Cursor blink for streaming */
+@keyframes aether-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.aether-cursor {
+  display: inline-block;
+  width: 0.5ch;
+  height: 1em;
+  background: currentColor;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  animation: aether-blink 1s step-end infinite;
+}
+
+/* Subtle entrance animation */
+@keyframes aether-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.aether-fade-up {
+  animation: aether-fade-up 200ms ease-out both;
+}
